@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surya — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0f0f0f;
+      --muted:  #6b6b6b;
+      --light:  #f5f5f3;
+      --white:  #ffffff;
+      --accent: #2563eb;
+      --border: #e2e2de;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 5vw;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 7rem 5vw 5rem;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--light);
+      padding: 5rem 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img {
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(37,99,235,0.12), transparent 60%);
+      border-radius: 12px;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.975rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag {
+      font-size: 0.775rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    /* ── PROJECTS ── */
+    .projects {
+      padding: 5rem 5vw;
+    }
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+    .projects-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .projects-header a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .card-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .thumb-1 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .thumb-2 { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+    .thumb-3 { background: linear-gradient(135deg, #fef9c3, #fde68a); }
+    .card-body { padding: 1.25rem; }
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .card-body p { font-size: 0.875rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--ink);
+      color: var(--white);
+      padding: 5rem 5vw;
+      text-align: center;
+    }
+    .contact h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .contact p {
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .contact .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+    }
+    .contact .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .about { grid-template-columns: 1fr; }
+      .about-img { display: none; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Surya.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Developer &amp; Creator</p>
+    <h1>Building things for the <em>web</em> &amp; beyond.</h1>
+    <p>I'm Surya, a student at CIT passionate about web development, creative tools, and bringing ideas to life through code.</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img">🧑‍💻</div>
+    <div class="about-text">
+      <p class="section-label">About me</p>
+      <h2>Curious about everything, focused on craft.</h2>
+      <p>I'm a Computer Science student who loves turning ideas into real, usable things. From streaming platforms to interactive tools, I enjoy the full stack — design through deployment.</p>
+      <p>When I'm not coding, I'm watching anime, exploring new frameworks, or thinking about the next project to build.</p>
+      <div class="tags">
+        <span class="tag">HTML &amp; CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">MATLAB</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">React</span>
+        <span class="tag">Anime Fan</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="projects-header">
+      <div>
+        <p class="section-label">Work</p>
+        <h2>Selected Projects</h2>
+      </div>
+      <a href="#">View all →</a>
+    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="card-thumb thumb-1">📺</div>
+        <div class="card-body">
+          <p class="card-label">Web App</p>
+          <h3>AnimeHub</h3>
+          <p>A full-featured anime &amp; cartoon streaming UI with dark cinematic styling, genre filters, and multi-language support.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-thumb thumb-2">📊</div>
+        <div class="card-body">
+          <p class="card-label">MATLAB</p>
+          <h3>Data Analysis Tool</h3>
+          <p>Signal processing and data visualization scripts built as part of coursework at CIT.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-thumb thumb-3">🌐</div>
+        <div class="card-body">
+          <p class="card-label">Frontend</p>
+          <h3>Portfolio Website</h3>
+          <p>This very site — a clean, responsive personal portfolio built with vanilla HTML and CSS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-label" style="color: rgba(255,255,255,0.4);">Let's talk</p>
+    <h2>Got a project in mind?</h2>
+    <p>Open to collaborations, freelance work, and interesting conversations.</p>
+    <a href="mailto:surya@example.com" class="btn btn-primary">Send me an email</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Surya. All rights reserved.</span>
+    <span>Made with HTML &amp; CSS</span>
+  </footer>
+
+</body>
+</html>
